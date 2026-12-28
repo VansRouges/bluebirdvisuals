@@ -10,7 +10,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Bluebird Visual — Independent Creative Studio",
-  description: "Bluebird Visual creates meaningful visual experiences.",
+  description: "Professional videography and creative video editing for compelling visual stories.",
 };
 
 export default function RootLayout({

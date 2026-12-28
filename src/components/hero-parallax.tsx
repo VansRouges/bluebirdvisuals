@@ -1,51 +1,12 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import { HeroBlur } from "@/components/hero-blur";
-
-export function HeroParallax() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const updateParallax = () => {
-      const section = sectionRef.current;
-      const portrait = portraitRef.current;
-      if (!section || !portrait) return;
-
-      const rect = section.getBoundingClientRect();
-      const travel = Math.max(section.offsetHeight - window.innerHeight, 1);
-      const progress = Math.min(Math.max(-rect.top / travel, 0), 1);
-      portrait.style.setProperty("--portrait-offset", `${progress * -96}px`);
-      portrait.style.setProperty("--portrait-scale", `${1 + progress * 0.32}`);
-    };
-
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(updateParallax);
-    };
-
-    updateParallax();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  return (
-    <section ref={sectionRef} className="relative h-[145svh] md:h-[155svh]">
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-white">
-        <div ref={portraitRef} className="absolute bottom-[150px] left-1/2 z-[1] h-auto w-[115vw] max-w-none origin-bottom -translate-x-1/2 translate-y-[var(--portrait-offset,0px)] scale-[var(--portrait-scale,1)] will-change-transform md:bottom-auto md:top-4 md:w-[min(52vw,1000px)]">
-          <Image className="h-auto w-full" src="/images/hero-portrait.png" alt="BlueBirdVisuals" width={512} height={512} priority />
-        </div>
-        <HeroBlur />
-      </div>
-    </section>
-  );
+import Link from "next/link";
+import type { MediaImage } from "@/lib/projects";
+export function HeroParallax({ image, heading, description }: { image?: MediaImage; heading: string; description: string }) {
+  return <section className="relative mx-auto min-h-[85svh] overflow-hidden bg-white text-[#111] md:min-h-[92svh]">
+    {image?.url && <div className="relative mx-auto mt-3 aspect-[4/3] w-[min(95vw,55rem)] overflow-hidden rounded-[2.5rem] bg-[#efece8] md:mt-0 md:w-[min(59vw,68rem)] md:rounded-[3.5rem]"><Image className="object-cover object-center" src={image.url} alt={image.alt || "Rukevwe, Bluebird Visuals"} fill sizes="(min-width: 768px) 59vw, 95vw" priority /></div>}
+    <div className="relative z-10 mx-auto -mt-8 flex max-w-[100rem] flex-col gap-7 bg-linear-to-t from-white via-white/95 to-white/80 px-6 pt-8 pb-14 md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:flex-row md:items-end md:justify-between md:gap-14 md:bg-linear-to-t md:from-white md:via-white/85 md:to-white/0 md:px-[5.5vw] md:pt-36 md:pb-14">
+      <h1 className="max-w-[13ch] text-[clamp(2.6rem,4vw,4.6rem)] leading-[1.02] font-medium tracking-[-0.075em]">{heading}</h1>
+      <div className="max-w-[33rem]"><p className="text-[clamp(1.03rem,1.35vw,1.52rem)] leading-[1.4] tracking-[-0.045em]">{description}</p><Link className="mt-6 inline-flex h-12 items-center rounded-[18px] bg-[#111] px-6 font-medium text-white shadow-[0_15px_20px_rgba(0,0,0,0.2)]" href="/works">Explore our work</Link></div>
+    </div>
+  </section>;
 }
