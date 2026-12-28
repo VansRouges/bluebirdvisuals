@@ -89,6 +89,8 @@ const experience = defineType({
     defineField({ name: "role", type: "string", validation: (rule) => rule.required() }),
     defineField({ name: "company", type: "string", validation: (rule) => rule.required() }),
     defineField({ name: "period", type: "string", validation: (rule) => rule.required() }),
+    defineField({ name: "location", type: "string" }),
+    defineField({ name: "responsibilities", title: "Responsibilities", type: "array", of: [{ type: "string" }] }),
     defineField({ name: "highlighted", type: "boolean", initialValue: false }),
     defineField({ name: "order", type: "number", initialValue: 0 }),
     defineField({ name: "enabled", title: "Display on website", description: "Turn off to hide this experience without deleting it.", type: "boolean", initialValue: true }),

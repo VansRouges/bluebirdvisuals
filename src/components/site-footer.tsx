@@ -1,11 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { client } from "@/sanity/lib/client";
-
-type FooterLink = { label: string; url: string; enabled?: boolean };
-type FooterContent = { enabled?: boolean; heading?: string; buttonLabel?: string; buttonUrl?: string; primaryLinks?: FooterLink[]; socialLinks?: FooterLink[]; copyrightText?: string; creditText?: string };
+import { getFooterSettings, getSiteSettings, type FooterLink } from "@/sanity/lib/queries";
 
 const primaryLinks: FooterLink[] = [
   { label: "Home", url: "/" },
@@ -16,14 +10,12 @@ const primaryLinks: FooterLink[] = [
 
 const socialLinks: FooterLink[] = [];
 
-const footerQuery = `*[_type == "footerSettings" && verifiedContent == true][0]{enabled, heading, buttonLabel, buttonUrl, primaryLinks, socialLinks, copyrightText, creditText}`;
-
-export function SiteFooter() {
-  const [content, setContent] = useState<FooterContent | null>(null);
-  useEffect(() => { client.fetch<FooterContent | null>(footerQuery).then(setContent).catch(() => undefined); }, []);
+export async function SiteFooter() {
+  const [content, settings] = await Promise.all([getFooterSettings().catch(()=>null),getSiteSettings().catch(()=>null)]);
+  const email = settings?.contactEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(settings.contactEmail) ? settings.contactEmail : null;
   if (content?.enabled === false) return null;
   const visiblePrimaryLinks = (content?.primaryLinks ?? primaryLinks).filter(({ enabled }) => enabled !== false);
-  const visibleSocialLinks = (content?.socialLinks ?? socialLinks).filter(({ enabled, url }) => enabled !== false && url.startsWith('https://'));
+  const visibleSocialLinks = (content?.socialLinks ?? socialLinks).filter(({ enabled, url }) => enabled !== false && url?.startsWith('https://'));
   return (
     <footer className="bg-[#0d0d0d] px-5 py-20 text-white [background-image:radial-gradient(rgba(255,255,255,0.055)_0.6px,transparent_0.8px)] [background-size:4px_4px] md:px-[14.5vw] md:py-28">
       <div className="grid gap-14 md:grid-cols-[1fr_auto] md:gap-28">
@@ -34,7 +26,7 @@ export function SiteFooter() {
 
         <nav className="grid grid-cols-2 gap-x-20 gap-y-5 self-start text-sm font-medium tracking-[-0.045em] md:gap-x-28" aria-label="Footer navigation">
           <div className="grid gap-5">{visiblePrimaryLinks.map(({ label, url }) => <Link href={url} key={label}>{label}</Link>)}</div>
-          <div className="grid gap-5">{visibleSocialLinks.map(({ label, url }) => <a href={url} key={label}>{label}</a>)}</div>
+          <div className="grid gap-5">{email && <a href={`mailto:${email}`}>Email</a>}{visibleSocialLinks.map(({ label, url }) => <a href={url} key={label} target="_blank" rel="noopener noreferrer">{label}</a>)}</div>
         </nav>
       </div>
 
