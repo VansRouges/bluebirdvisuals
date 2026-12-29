@@ -142,6 +142,8 @@ const aboutPage = defineType({
     defineField({ name: "eyebrow", type: "string", initialValue: "About Me" }),
     defineField({ name: "heading", type: "text", rows: 3, validation: (rule) => rule.required() }),
     defineField({ name: "body", title: "Paragraphs", type: "array", of: [{ type: "text", rows: 4 }] }),
+    defineField({ name: "visionHeading", title: "Vision heading", type: "string" }),
+    defineField({ name: "visionBody", title: "Vision statement", type: "text", rows: 5 }),
     imageField("stageImage", "Stage image"),
     videoUrlField("stageVideoUrl", "Stage video URL"),
     imageField("selfieImage", "Selfie image"),
