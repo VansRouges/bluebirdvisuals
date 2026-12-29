@@ -69,7 +69,7 @@ export default async function ContactPage() {
           <div className="max-w-4xl">
             <p className="mb-5 text-sm font-medium tracking-[0.12em] uppercase text-[#626262]">Get in touch</p>
             <h1 id="contact-heading" className="text-[clamp(2.5rem,4.6vw,4.8rem)] leading-[1.08] font-medium tracking-[-0.075em]">
-              <span className="text-[#747982]">Have a visual story to tell?</span> Let&apos;s talk.
+              <span className="block text-[#747982]">Have a visual story to tell?</span>{" "}<span className="block">Let&apos;s talk.</span>
             </h1>
             <p className="mt-6 max-w-[36rem] text-base leading-relaxed text-[#68707d] sm:text-lg">
               {email || socials.length ? "Tell me about your project and the video you have in mind." : "Our contact details are being updated. In the meantime, explore our latest work."}
