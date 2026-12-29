@@ -26,7 +26,7 @@ export async function SiteFooter() {
 
         <nav className="grid grid-cols-2 gap-x-20 gap-y-5 self-start text-sm font-medium tracking-[-0.045em] md:gap-x-28" aria-label="Footer navigation">
           <div className="grid gap-5">{visiblePrimaryLinks.map(({ label, url }) => <Link href={url} key={label}>{label}</Link>)}</div>
-          <div className="grid gap-5">{email && <a href={`mailto:${email}`}>Email</a>}{visibleSocialLinks.map(({ label, url }) => <a href={url} key={label} target="_blank" rel="noopener noreferrer">{label}</a>)}</div>
+          <div className="grid content-start gap-5">{email && <a href={`mailto:${email}`}>Email</a>}{visibleSocialLinks.map(({ label, url }) => <a href={url} key={label} target="_blank" rel="noopener noreferrer">{label}</a>)}</div>
         </nav>
       </div>
 
